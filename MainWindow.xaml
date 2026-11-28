@@ -1,0 +1,105 @@
+<Window x:Class="WPFAccts.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:WPFAccts.Controls"
+    xmlns:local="clr-namespace:WPFAccts"
+    Title="WCFAccts" Width="980" Height="670" MinWidth="780" MinHeight="560"
+    WindowStartupLocation="CenterScreen" Background="#F3F6F5" Foreground="{StaticResource Ink}" FontSize="14">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#183C42" Padding="26,15">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                            Visibility="{Binding SignedIn, Converter={StaticResource WhenTrue}}">
+                    <TextBlock Text="{Binding SessionLabel}" Foreground="White" VerticalAlignment="Center" Margin="0,0,14,0" />
+                    <Button Content="Sign out" Click="SignOut" />
+                </StackPanel>
+                <TextBlock Text="WCFAccts" FontSize="22" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+        <Grid Margin="26,20">
+            <Border Background="White" Padding="28,20" MaxWidth="430" HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                    BorderThickness="1" BorderBrush="#D5E1DF" CornerRadius="6"
+                    Visibility="{Binding SignedOut, Converter={StaticResource WhenTrue}}">
+                <StackPanel x:Name="AuthForm">
+                    <TextBlock Text="{Binding AuthTitle}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <Label Content="_Username" Target="{Binding ElementName=LoginName}" />
+                    <TextBox x:Name="LoginName" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" MaxLength="64" />
+                    <StackPanel Visibility="{Binding CreatingCredentials, Converter={StaticResource WhenTrue}}">
+                        <Label Content="_Display name" Target="{Binding ElementName=FirstDisplay}" />
+                        <TextBox x:Name="FirstDisplay" Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}" MaxLength="80" />
+                    </StackPanel>
+                    <TextBlock Visibility="{Binding Resetting, Converter={StaticResource WhenTrue}}"
+                       Text="Enter your WPF username above and choose a new password below. Use 12–128 characters."
+                       TextWrapping="Wrap"
+                       Margin="0,4,0,8" />      
+                    <controls:PasswordEntry x:Name="LoginPassword" />
+                    <TextBlock Text="Use at least 12 characters." Foreground="{StaticResource Muted}" Margin="0,4,0,0"
+                               Visibility="{Binding CreatingCredentials, Converter={StaticResource WhenTrue}}" />
+                    <Button x:Name="LoginButton" Content="{Binding AuthButton}" Click="Authenticate" IsDefault="{Binding SignedOut}"
+                            Style="{StaticResource PrimaryButton}" Margin="0,18,0,4" />
+                    <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="#894324" AutomationProperties.LiveSetting="Polite" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding LoginMode, Converter={StaticResource WhenTrue}}">
+                        <TextBlock><Hyperlink Click="Register">Create login credentials</Hyperlink></TextBlock>
+                        <TextBlock Margin="18,0,0,0"><Hyperlink Click="Reset">Reset password</Hyperlink></TextBlock>
+                    </StackPanel>
+                    <TextBlock Margin="0,8,0,0" Visibility="{Binding CreatingCredentials, Converter={StaticResource WhenTrue}}"><Hyperlink Click="Login">Back to sign in</Hyperlink></TextBlock>
+                    <TextBlock Margin="0,8,0,0" Visibility="{Binding Resetting, Converter={StaticResource WhenTrue}}"><Hyperlink Click="Login">Back to sign in</Hyperlink></TextBlock>
+                </StackPanel>
+            </Border>
+            <TabControl x:Name="Pages" Visibility="{Binding SignedIn, Converter={StaticResource WhenTrue}}">
+              <TabItem Header="Loan applications"><local:LoanReviewView /></TabItem>
+              <TabItem Header="Account directory">
+               <DockPanel Margin="12">
+                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <Button Content="Get my recovery code" Click="MyCode" />
+                    <Button Content="Issue code for selected user" Margin="8,0,0,0" Click="SelectedCode"
+                            Visibility="Collapsed" />
+                </WrapPanel>
+                <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite" />
+                <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,14">
+                        <TextBlock Text="Users" FontSize="25" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Users.Count, StringFormat='({0})'}" Margin="8,0,0,0" VerticalAlignment="Center"
+                                   FontSize="18" Foreground="{StaticResource Muted}" />
+                    </StackPanel>
+                    <DataGrid x:Name="UserGrid" ItemsSource="{Binding Users}" AutoGenerateColumns="False" IsReadOnly="True"
+                              CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" RowHeight="36"
+                              ColumnHeaderHeight="36" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E4EBE9"
+                              Background="White" BorderBrush="#CFDAD9" AlternatingRowBackground="#F6F9F8"
+                              HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="User directory">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Display name" Binding="{Binding DisplayName}" Width="1.4*" MinWidth="90" />
+                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="*" MinWidth="85" />
+                            <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="Auto" />
+                            <DataGridTextColumn Header="Created" Binding="{Binding CreatedLocal, StringFormat=d}" Width="Auto" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+                <Border x:Name="AddPanel" Grid.Column="1" Margin="18,0,0,0" Width="254" VerticalAlignment="Top"
+                        CornerRadius="6" BorderBrush="#D5E1DF" BorderThickness="1" Padding="16" Background="White"
+                        Visibility="{Binding CanAddUsers, Converter={StaticResource WhenTrue}}">
+                    <StackPanel>
+                        <TextBlock Text="Add user" FontSize="20" FontWeight="SemiBold" />
+                        <Label Content="_Display name" Target="{Binding ElementName=NewDisplay}" />
+                        <TextBox x:Name="NewDisplay" Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}" MaxLength="80" />
+                        <Label Content="_Username" Target="{Binding ElementName=NewName}" />
+                        <TextBox x:Name="NewName" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" MaxLength="64" />
+                        <Label Content="_Role" Target="{Binding ElementName=RolePicker}" />
+                        <ComboBox x:Name="RolePicker" ItemsSource="{Binding Roles}" SelectedItem="{Binding SelectedRole}" Padding="6" />
+                        <controls:PasswordEntry x:Name="NewPassword" />
+                        <TextBlock Text="Use at least 12 characters." Margin="0,4,0,0" Foreground="{StaticResource Muted}" />
+                        <Button x:Name="AddButton" Content="Add user" Click="AddUser" Style="{StaticResource PrimaryButton}" Margin="0,16,0,5" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+               </DockPanel>
+              </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>

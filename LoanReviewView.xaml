@@ -1,0 +1,33 @@
+<UserControl x:Class="WPFAccts.LoanReviewView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:WPFAccts">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top">
+            <DockPanel>
+                <Button Content="Refresh loans" DockPanel.Dock="Right" Click="Refresh" />
+                <TextBlock Text="Loan applications" FontSize="24" FontWeight="SemiBold" />
+            </DockPanel>
+            <TextBlock Text="{Binding ReviewNote}" TextWrapping="Wrap" Margin="0,6,0,14" />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite" />
+        <DataGrid x:Name="LoansGrid" ItemsSource="{Binding Loans}" AutoGenerateColumns="False" HeadersVisibility="Column"
+                  CanUserAddRows="False" CanUserDeleteRows="False" RowHeight="40" ColumnHeaderHeight="35"
+                  Background="White" AlternatingRowBackground="#F6F9F8" CellEditEnding="SaveEdit">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Application" Binding="{Binding Number}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Header="Applicant" Binding="{Binding Applicant}" IsReadOnly="True" Width="1.4*" />
+                <DataGridTextColumn Header="Amount" Binding="{Binding Amount, StringFormat=C0, ConverterCulture=en-US}" IsReadOnly="True" Width="*" />
+                <DataGridTemplateColumn Header="Status" x:Name="StatusColumn" Width="*" SortMemberPath="Status">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBlock Text="{Binding Status}" VerticalAlignment="Center" />
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate><DataTemplate>
+                        <ComboBox x:Name="StatusEditor" ItemsSource="{x:Static local:LoanReviewView.Statuses}"
+                                  SelectedItem="{Binding Status, Mode=OneWay}" />
+                    </DataTemplate></DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
