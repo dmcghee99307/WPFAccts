@@ -1,8 +1,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPFAccts", "WPFAccts.csproj", "{6665CFCE-EE82-442E-A9FF-37B4B274A589}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "WCFAcctsDB", "Data\WCFAccts.Database\WCFAcctsDB\WCFAcctsDB.sqlproj", "{15656F19-D84B-4C68-A880-63478A78FD1C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -14,5 +16,17 @@ Global
 		{6665CFCE-EE82-442E-A9FF-37B4B274A589}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6665CFCE-EE82-442E-A9FF-37B4B274A589}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6665CFCE-EE82-442E-A9FF-37B4B274A589}.Release|Any CPU.Build.0 = Release|Any CPU
+		{15656F19-D84B-4C68-A880-63478A78FD1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15656F19-D84B-4C68-A880-63478A78FD1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15656F19-D84B-4C68-A880-63478A78FD1C}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{15656F19-D84B-4C68-A880-63478A78FD1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15656F19-D84B-4C68-A880-63478A78FD1C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{15656F19-D84B-4C68-A880-63478A78FD1C}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {232BB916-5CB7-470C-9292-66123ED75219}
 	EndGlobalSection
 EndGlobal
